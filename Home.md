@@ -5,10 +5,50 @@ Welcome to the webremote wiki!
 ## GET /
 Returns a collection of all MPRIS-enabled media applications currently running.
 
+### Example Request
+`curl -X GET -H "Accept: application/json" "http://localhost:5000/"`
+
+### Example Result
+	[
+		{
+			"bus": "org.mpris.MediaPlayer2.rhythmbox",
+			"name": "rhythmbox",
+			"player": {
+				"url": "/rhythmbox/player/",
+				"PlaybackStatus": "Playing"
+			},
+			"url": "/rhythmbox/",
+			"Identity": "Rhythmbox"
+		},
+		{
+			"bus": "org.mpris.MediaPlayer2.Noise",
+			"name": "Noise",
+			"player": {
+				"url": "/Noise/player/",
+				"PlaybackStatus": "Paused"
+			},
+			"url": "/Noise/",
+			"Identity": "Music"
+		},
+		{
+			"bus": "org.mpris.MediaPlayer2.pithos",
+			"name": "pithos",
+			"player": {
+				"url": "/pithos/player/",
+				"PlaybackStatus": "Paused"
+			},
+			"url": "/pithos/",
+			"Identity": "pithos"
+		}
+	]
+
 ## GET /:application/
 Returns information for a media application.
 
-### Example
+### Example Request
+`curl -X GET -H "Accept: application/json" "http://localhost:5000/rhythmbox/"`
+
+### Example Result
 	{
 		"CanQuit":true,
 		"CanRaise":true,
@@ -32,11 +72,21 @@ Returns information for a media application.
 	}
 
 ## POST /:application/:action
+Call a method on the media application.
+
+### Example Request
+`curl -X POST -H "Content-Type: application/json" -d "{}" "http://localhost:5000/rhythmbox/Raise"`
+
+### Example Result
+None
 
 ## GET /:application/player/
 Returns information and metadata for a media application.
 
-### Example
+### Example Request
+`curl -X GET -H "Accept: application/json" "http://localhost:5000/rhythmbox/player/"`
+
+### Example Result
 	{
 		"MaximumRate": 1,
 		"MinimumRate": 1,
@@ -84,6 +134,13 @@ Returns information and metadata for a media application.
 	}
 
 ## POST /:application/player/:action
+Call a method on the media application player interface.
+
+### Example Request
+`curl -X POST -H "Content-Type: application/json" -d '{"Volume":"0.3"}' "http://localhost:5000/rhythmbox/player/"`
+
+### Example Result
+None
 
 ## GET /:application/playlists/
 Returns a collection of available playlists.
